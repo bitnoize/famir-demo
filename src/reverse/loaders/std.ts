@@ -58,9 +58,9 @@ loader({
     NativeHttpServer.register(container)
 
     ReverseApp.register(container)
-
-    main(container)
   },
+
+  main,
 
   start: async (container) => {
     await ReverseApp.resolve(container).start()

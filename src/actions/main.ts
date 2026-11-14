@@ -5,5 +5,5 @@ export const main: DIComposer = (container) => {
   AnalyzeService.register(container)
   AnalyzeController.register(container)
 
-  AnalyzeController.resolve(container).use()
+  AnalyzeController.resolve(container).main()
 }

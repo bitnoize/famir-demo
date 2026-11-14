@@ -1,10 +1,13 @@
 .git
 .gitignore
+
 node_modules
 dist
-tsconfig.tsbuildinfo
+*.tsbuildinfo
+
 .env
 pm2.config.cjs
+
 logs
-conf
+config
 *.example

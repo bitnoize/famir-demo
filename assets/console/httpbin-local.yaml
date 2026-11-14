@@ -21,6 +21,9 @@ targets:
     mirrorSub: '@'
     mirrorPort: 80
     label: 'httpbin'
+    connectTimeout: 60_000
+    simpleTimeout: 60_000
+    streamTimeout: 60_000
     #mainPage: 'httpbin/main-page.html'
     #notFoundPage: 'not-found-page.html'
     faviconIco: 'favicon.ico'

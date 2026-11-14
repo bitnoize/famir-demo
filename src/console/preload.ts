@@ -1,3 +1,3 @@
-import { loadPinoRoll } from '../pino-roll.js'
+import { usePinoRoll } from '../pino-roll.js'
 
-loadPinoRoll('console')
+usePinoRoll('console')

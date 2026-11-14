@@ -55,9 +55,9 @@ loader({
     NetReplServer.register(container)
 
     ConsoleApp.register(container)
-
-    main(container)
   },
+
+  main,
 
   start: async (container) => {
     await ConsoleApp.resolve(container).start()

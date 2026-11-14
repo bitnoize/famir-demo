@@ -6,32 +6,37 @@ import {
   CompleteService,
   ForwardController,
   ForwardService,
+  ReverseTenantSwitch,
   SetupMirrorController,
   SetupMirrorService,
   TransformController,
-  WellKnownUrlsController,
+  WellKnownController,
 } from '@famir/reverse-app'
 import {
-  BrowserleaksController,
-  GoogleController,
-  HackernewsController,
-  HttpbinController,
-  ImpersonateController,
-  Ja3zoneController,
-  TypinksController,
-} from './modules/index.js'
+  BrowserleaksTenant,
+  GoogleWwwTenant,
+  HackernewsTenant,
+  HttpbinTenant,
+  ImpersonateFpTenant,
+  Ja3zoneTenant,
+  TypinksSseTenant,
+} from './tenants/index.js'
 
 export const main: DIComposer = (container) => {
-  loadControllers(container)
+  ReverseTenantSwitch.register(container, [
+    HttpbinTenant,
+    BrowserleaksTenant,
+    Ja3zoneTenant,
+    GoogleWwwTenant,
+    HackernewsTenant,
+    ImpersonateFpTenant,
+    TypinksSseTenant,
+  ])
 
-  useMiddleware(container)
-}
-
-const loadControllers: DIComposer = (container) => {
   SetupMirrorService.register(container)
   SetupMirrorController.register(container)
 
-  WellKnownUrlsController.register(container)
+  WellKnownController.register(container)
 
   AuthorizeService.register(container)
   AuthorizeController.register(container)
@@ -44,49 +49,10 @@ const loadControllers: DIComposer = (container) => {
   CompleteService.register(container)
   CompleteController.register(container)
 
-  HttpbinController.register(container, {
-    custom: {
-      title: 'Fake Httpbin',
-      github: 'https://github.com/bitnoize/famir-demo',
-    },
-  })
-
-  TypinksController.register(container)
-
-  Ja3zoneController.register(container)
-
-  BrowserleaksController.register(container)
-
-  HackernewsController.register(container)
-
-  ImpersonateController.register(container)
-
-  GoogleController.register(container)
-}
-
-const useMiddleware: DIComposer = (container) => {
-  SetupMirrorController.resolve(container).use()
-
-  HttpbinController.resolve(container).pre()
-  TypinksController.resolve(container).pre()
-  Ja3zoneController.resolve(container).pre()
-  BrowserleaksController.resolve(container).pre()
-  HackernewsController.resolve(container).pre()
-  ImpersonateController.resolve(container).pre()
-  GoogleController.resolve(container).pre()
-
-  WellKnownUrlsController.resolve(container).use()
-  AuthorizeController.resolve(container).use()
-  TransformController.resolve(container).use()
-
-  HttpbinController.resolve(container).act()
-  TypinksController.resolve(container).act()
-  Ja3zoneController.resolve(container).act()
-  BrowserleaksController.resolve(container).act()
-  HackernewsController.resolve(container).act()
-  ImpersonateController.resolve(container).act()
-  GoogleController.resolve(container).act()
-
-  ForwardController.resolve(container).use()
-  CompleteController.resolve(container).use()
+  SetupMirrorController.resolve(container).main().hook()
+  WellKnownController.resolve(container).main().hook()
+  AuthorizeController.resolve(container).main().hook()
+  TransformController.resolve(container).main().hook()
+  ForwardController.resolve(container).main().hook()
+  CompleteController.resolve(container).main().hook()
 }

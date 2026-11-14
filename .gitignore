@@ -1,8 +1,11 @@
-.npmrc
 node_modules
 dist
-tsconfig.tsbuildinfo
+*.tsbuildinfo
+
 .env
 pm2.config.cjs
+
 logs/*
 !logs/.gitkeep
+
+src/*/assets.ts

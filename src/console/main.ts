@@ -51,12 +51,12 @@ const loadControllers: DIComposer = (container) => {
 }
 
 const useMiddleware: DIComposer = (container) => {
-  SystemController.resolve(container).use()
-  CampaignController.resolve(container).use()
-  ProxyController.resolve(container).use()
-  TargetController.resolve(container).use()
-  RedirectorController.resolve(container).use()
-  LureController.resolve(container).use()
-  SessionController.resolve(container).use()
-  MessageController.resolve(container).use()
+  SystemController.resolve(container).main()
+  CampaignController.resolve(container).main()
+  ProxyController.resolve(container).main()
+  TargetController.resolve(container).main()
+  RedirectorController.resolve(container).main()
+  LureController.resolve(container).main()
+  SessionController.resolve(container).main()
+  MessageController.resolve(container).main()
 }

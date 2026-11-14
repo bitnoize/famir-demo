@@ -63,9 +63,9 @@ loader({
     })
 
     ActionsApp.register(container)
-
-    main(container)
   },
+
+  main,
 
   start: async (container) => {
     await ActionsApp.resolve(container).start()

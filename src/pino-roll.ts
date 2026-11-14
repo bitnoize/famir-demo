@@ -2,7 +2,7 @@ import { DIContainer } from '@famir/common'
 import { LOGGER_TRANSPORT, LoggerTransport, PinoLogger } from '@famir/logger'
 import { join } from 'path'
 
-export function loadPinoRoll(appName: string) {
+export function usePinoRoll(appName: string) {
   const basePath = process.env['LOGGER_BASE_PATH'] ?? './logs'
 
   const loggerTransport = PinoLogger.createTransport({
