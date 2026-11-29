@@ -6,6 +6,7 @@ campaign:
 proxies:
   - proxyId: 'default'
     url: 'http://localhost:8080'
+    isEnabled: true
 
   - proxyId: 'docker-default'
     url: 'http://tunnel:8080'
@@ -21,9 +22,6 @@ targets:
     mirrorSub: '@'
     mirrorPort: 80
     label: 'httpbin'
-    connectTimeout: 60_000
-    simpleTimeout: 60_000
-    streamTimeout: 60_000
     #mainPage: 'httpbin/main-page.html'
     #notFoundPage: 'not-found-page.html'
     faviconIco: 'favicon.ico'
