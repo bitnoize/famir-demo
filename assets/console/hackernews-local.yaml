@@ -37,7 +37,7 @@ targets:
     mirrorSecure: false
     mirrorSub: 'www.google'
     mirrorPort: 80
-    label: 'google'
+    label: 'google-www'
     isEnabled: true
 
 redirectors:

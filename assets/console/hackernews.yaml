@@ -39,7 +39,7 @@ targets:
     mirrorSecure: true
     mirrorSub: 'itc'
     mirrorPort: 443
-    label: 'google'
+    label: 'google-www'
     isEnabled: true
 
 redirectors:

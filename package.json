@@ -18,23 +18,23 @@
   "dependencies": {
     "@famir/actions-app": "^0.0.9",
     "@famir/console-app": "^0.0.14",
-    "@famir/reverse-app": "^0.0.16",
+    "@famir/reverse-app": "^0.0.17",
     "pino-roll": "^4.0.0"
   },
   "peerDependencies": {
     "@famir/common": "^0.0.11",
     "@famir/config": "^0.0.8",
-    "@famir/consumer": "^0.0.11",
-    "@famir/database": "^0.0.14",
-    "@famir/domain": "^0.0.7",
+    "@famir/consumer": "^0.0.12",
+    "@famir/database": "^0.0.15",
+    "@famir/domain": "^0.0.8",
     "@famir/http-client": "^0.0.12",
-    "@famir/http-server": "^0.0.14",
-    "@famir/http-tools": "^0.0.18",
+    "@famir/http-server": "^0.0.15",
+    "@famir/http-tools": "^0.0.19",
     "@famir/logger": "^0.0.10",
     "@famir/producer": "^0.0.10",
     "@famir/repl-server": "^0.0.10",
     "@famir/storage": "^0.0.9",
-    "@famir/templater": "^0.0.8",
+    "@famir/templater": "^0.0.9",
     "@famir/validator": "^0.0.9"
   },
   "devDependencies": {
