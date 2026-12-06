@@ -1,5 +1,5 @@
 campaign:
-  mirrorDomain: 'ja3zone.fake-mirrors.net'
+  mirrorDomain: 'ja3zone.fake-mirrors.ru'
   description: |
     Mirror for "ja3.zone" site.
 

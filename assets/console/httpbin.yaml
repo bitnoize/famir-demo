@@ -1,5 +1,5 @@
 campaign:
-  mirrorDomain: 'httpbin.fake-mirrors.net'
+  mirrorDomain: 'httpbin.fake-mirrors.ru'
   description: |
     Mirror for "httpbin.org" site.
 

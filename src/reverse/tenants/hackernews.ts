@@ -38,8 +38,10 @@ export class HackernewsTenant extends BaseReverseTenant {
         .addRewriteUrlContentTypes(['text/html'])
         .addContentTypes('html', ['text/html'])
         .addContentTypes('urlEncoded', ['application/x-www-form-urlencoded'])
-        .addRequestBodyInterceptor(this.targetLabel, () => {})
-        .addResponseBodyInterceptor(this.targetLabel, () => {})
+        .addRequestBodyInterceptor(this.targetLabel, () => {
+        })
+        .addResponseBodyInterceptor(this.targetLabel, () => {
+        })
 
       await next()
     },

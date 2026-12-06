@@ -53,9 +53,7 @@ export class HttpbinTenant extends BaseReverseTenant {
                 //dump: message.dump(),
               })
             }
-          }
-
-          if (message.isRoute('GET', '/spec.json')) {
+          } else if (message.isRoute('GET', '/spec.json')) {
             if (message.status.isSuccess() && message.isResponseContentType('json')) {
               message.decorateResponseBodyJson((json) => {
                 this.validateSpec(json)
@@ -65,9 +63,11 @@ export class HttpbinTenant extends BaseReverseTenant {
               })
             } else {
               this.logger.warn(`Message unexpected response body`, {
-                tenant: this.targetLabel,
                 reason: `Wrong response status or content-type`,
-                //dump: message.dump(),
+                tenant: {
+                  targetLabel: this.targetLabel,
+                  hook: 'transform',
+                },
               })
             }
           }

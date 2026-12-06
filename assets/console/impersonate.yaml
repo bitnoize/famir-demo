@@ -1,5 +1,5 @@
 campaign:
-  mirrorDomain: 'impersonate.fake-mirrors.net'
+  mirrorDomain: 'impersonate.fake-mirrors.ru'
   description: |
     Mirror for "impersonate.pro" site.
 

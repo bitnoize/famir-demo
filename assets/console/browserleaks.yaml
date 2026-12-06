@@ -1,5 +1,5 @@
 campaign:
-  mirrorDomain: 'browserleaks.fake-mirrors.net'
+  mirrorDomain: 'browserleaks.fake-mirrors.ru'
   description: |
     Mirror for "browserleaks.com" site.
 

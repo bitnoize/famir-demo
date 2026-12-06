@@ -1,7 +1,7 @@
 import { readdir, readFile, stat, writeFile } from 'fs/promises'
 import { join } from 'path'
 
-async function generateAssets(sourceDir, targetFile) {
+async function buildAssets(sourceDir, targetFile) {
   const sourceFiles = await readdir(sourceDir, { recursive: true })
   const embedFiles = []
 
@@ -30,9 +30,11 @@ export const assets: [string, string][] = ${JSON.stringify(embedFiles, null, 2)}
 }
 
 try {
-  await generateAssets('assets/console', 'src/console/assets.ts')
-  await generateAssets('assets/reverse', 'src/reverse/assets.ts')
-  await generateAssets('assets/actions', 'src/actions/assets.ts')
+  await buildAssets('assets/console', 'src/console/assets.ts')
+  await buildAssets('assets/reverse', 'src/reverse/assets.ts')
+  await buildAssets('assets/actions', 'src/actions/assets.ts')
 } catch (error) {
   console.error(error)
+
+  process.exit(1)
 }

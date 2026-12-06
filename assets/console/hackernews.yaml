@@ -1,5 +1,5 @@
 campaign:
-  mirrorDomain: 'hackernews.fake-mirrors.net'
+  mirrorDomain: 'hackernews.fake-mirrors.ru'
   description: |
     Mirror for "hackernews.com" site.
 

@@ -7,7 +7,7 @@
   "scripts": {
     "format": "prettier -w \"src/**/*.ts\" README.md assets",
     "lint": "eslint \"src/**/*.ts\"",
-    "prebuild": "node generate-assets.js",
+    "prebuild": "node build-assets.js",
     "build": "tsc -b",
     "start:console-cli": "node --env-file=.env --import=./dist/console/preload.js dist/console/loaders/cli.js",
     "start:console-net": "node --env-file=.env --import=./dist/console/preload.js dist/console/loaders/net.js",

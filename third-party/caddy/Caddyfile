@@ -1,0 +1,32 @@
+{
+	default_bind {$CADDY_BIND:0.0.0.0}
+}
+
+(mirror) {
+	https://{args[0]}:443 {
+		encode zstd gzip
+
+		reverse_proxy {$REVERSE_HOST:localhost}:{$REVERSE_PORT:3000}
+	}
+}
+
+import mirror httpbin.fake-mirrors.ru
+
+import mirror ja3zone.fake-mirrors.ru
+import mirror wbf.ja3zone.fake-mirrors.ru
+import mirror gzg.ja3zone.fake-mirrors.ru
+
+import mirror browserleaks.fake-mirrors.ru
+import mirror euw.browserleaks.fake-mirrors.ru
+import mirror mek.browserleaks.fake-mirrors.ru
+import mirror cqx.browserleaks.fake-mirrors.ru
+import mirror hwi.browserleaks.fake-mirrors.ru
+import mirror ppm.browserleaks.fake-mirrors.ru
+import mirror dvb.browserleaks.fake-mirrors.ru
+import mirror cly.browserleaks.fake-mirrors.ru
+import mirror pko.browserleaks.fake-mirrors.ru
+
+import mirror hackernews.fake-mirrors.ru
+import mirror itc.hackernews.fake-mirrors.ru
+
+import mirror fp.impersonate.fake-mirrors.ru

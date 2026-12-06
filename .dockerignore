@@ -9,5 +9,5 @@ dist
 pm2.config.cjs
 
 logs
-config
+third-party
 *.example

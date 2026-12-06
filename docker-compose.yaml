@@ -84,7 +84,7 @@ services:
       - "443:443"
       - "443:443/udp"
     volumes:
-      - "./etc/caddy/Caddyfile:/etc/caddy/Caddyfile:ro"
+      - "./third-party/caddy/Caddyfile-local:/etc/caddy/Caddyfile:ro"
       - "caddy-data:/data"
       - "caddy-config:/config"
     networks:
