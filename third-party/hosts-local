@@ -20,3 +20,6 @@
 127.0.0.1 www.google.hackernews.fake
 
 127.0.0.1 fp.impersonate.fake
+
+127.0.0.1 websocket.fake
+127.0.0.1 echo.websocket.fake

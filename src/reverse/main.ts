@@ -20,6 +20,7 @@ import {
   ImpersonateFpTenant,
   Ja3zoneTenant,
   TypinksSseTenant,
+  WebsocketEchoTenant,
 } from './tenants/index.js'
 
 export const main: DIComposer = (container) => {
@@ -31,6 +32,7 @@ export const main: DIComposer = (container) => {
     HackernewsTenant,
     ImpersonateFpTenant,
     TypinksSseTenant,
+    WebsocketEchoTenant,
   ])
 
   SetupMirrorService.register(container)

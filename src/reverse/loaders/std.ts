@@ -9,7 +9,7 @@ import {
   RedisSessionRepository,
   RedisTargetRepository,
 } from '@famir/database'
-import { CurlHttpClient } from '@famir/http-client'
+import { WreqHttpClient } from '@famir/http-client'
 import {
   HttpServerAssets,
   HttpServerContextFactory,
@@ -50,12 +50,21 @@ loader({
 
     BullAnalyzeQueue.register(container)
 
-    CurlHttpClient.register(container)
+    WreqHttpClient.register(container, {
+      //connectTimeout: 10 * 1000,
+      //simpleTimeout: 60 * 1000,
+      //streamTimeout: 60 * 1000,
+      //websocketTimeout: 60_000,
+      //bodySizeLimit: 10 * 1024 * 1024,
+      //insecure: false,
+    })
 
     HttpServerAssets.register(container, assets)
     HttpServerRouter.register(container)
     HttpServerContextFactory.register(container)
-    NativeHttpServer.register(container)
+    NativeHttpServer.register(container, {
+      //bodySizeLimit: 10 * 1024 * 1024
+    })
 
     ReverseApp.register(container)
   },

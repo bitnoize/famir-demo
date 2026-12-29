@@ -16,26 +16,26 @@
     "clean": "rimraf dist *.tsbuildinfo"
   },
   "dependencies": {
-    "@famir/actions-app": "^0.0.9",
-    "@famir/console-app": "^0.0.14",
-    "@famir/reverse-app": "^0.0.17",
+    "@famir/actions-app": "^0.0.10",
+    "@famir/console-app": "^0.0.15",
+    "@famir/reverse-app": "^0.0.18",
     "pino-roll": "^4.0.0"
   },
   "peerDependencies": {
-    "@famir/common": "^0.0.11",
+    "@famir/common": "^0.0.12",
     "@famir/config": "^0.0.8",
     "@famir/consumer": "^0.0.12",
-    "@famir/database": "^0.0.15",
-    "@famir/domain": "^0.0.8",
-    "@famir/http-client": "^0.0.12",
-    "@famir/http-server": "^0.0.15",
-    "@famir/http-tools": "^0.0.19",
+    "@famir/database": "^0.0.16",
+    "@famir/domain": "^0.0.9",
+    "@famir/http-client": "^0.0.13",
+    "@famir/http-server": "^0.0.16",
+    "@famir/http-tools": "^0.0.20",
     "@famir/logger": "^0.0.10",
     "@famir/producer": "^0.0.10",
-    "@famir/repl-server": "^0.0.10",
+    "@famir/repl-server": "^0.0.11",
     "@famir/storage": "^0.0.9",
-    "@famir/templater": "^0.0.9",
-    "@famir/validator": "^0.0.9"
+    "@famir/templater": "^0.0.10",
+    "@famir/validator": "^0.0.10"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -50,6 +50,7 @@
   },
   "allowScripts": {
     "msgpackr-extract": true,
-    "node-libcurl": true
+    "node-libcurl": true,
+    "koffi@3.6.0": true
   }
 }

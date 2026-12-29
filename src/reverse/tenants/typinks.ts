@@ -8,16 +8,24 @@ export class TypinksSseTenant extends BaseReverseTenant {
   }
 
   readonly hooks: ReverseTenantHooks = {
+    'setup-mirror': async (ctx, next) => {
+      const target = this.getState(ctx, 'target')
+
+      target.appendFlag('no-cloaking-site')
+
+      await next()
+    },
+
     'well-known': async (ctx, next) => {
       const target = this.getState(ctx, 'target')
       const message = this.getState(ctx, 'message')
 
-      target.appendFlag('no-cloaking-site')
+      if (ctx.mode === 'normal') {
+        if (ctx.isRoute('GET', '/api/story')) {
+          message.type = 'normal-stream'
 
-      if (ctx.isRoute('GET', '/api/story')) {
-        message.type = 'normal-stream-response'
-
-        target.appendFlag('analyze')
+          target.appendFlag('analyze')
+        }
       }
 
       await next()

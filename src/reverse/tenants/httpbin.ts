@@ -18,10 +18,8 @@ export class HttpbinTenant extends BaseReverseTenant {
 
       target.appendFlag('no-cloaking-site')
 
-      if (httpbinStreamRequestRoutes.some((args) => ctx.isRoute(...args))) {
-        message.type = 'normal-stream-request'
-      } else if (httpbinStreamResponseRoutes.some((args) => ctx.isRoute(...args))) {
-        message.type = 'normal-stream-response'
+      if (httpbinStreamResponseRoutes.some((args) => ctx.isRoute(...args))) {
+        message.type = 'normal-stream'
       }
 
       if (httpbinInterestRoutes.some((args) => ctx.isRoute(...args))) {
@@ -53,7 +51,9 @@ export class HttpbinTenant extends BaseReverseTenant {
                 //dump: message.dump(),
               })
             }
-          } else if (message.isRoute('GET', '/spec.json')) {
+          }
+
+          if (message.isRoute('GET', '/spec.json')) {
             if (message.status.isSuccess() && message.isResponseContentType('json')) {
               message.decorateResponseBodyJson((json) => {
                 this.validateSpec(json)
@@ -81,8 +81,6 @@ export class HttpbinTenant extends BaseReverseTenant {
     this.validator.assertSchema<HttpbinSpec>('reverse-httpbin-spec', value)
   }
 }
-
-const httpbinStreamRequestRoutes: [HttpMethod | HttpMethod[], string | RegExp][] = []
 
 const httpbinStreamResponseRoutes: [HttpMethod | HttpMethod[], string | RegExp][] = [
   [['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], /^\/delay\//],

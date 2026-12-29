@@ -22,5 +22,4 @@ targets:
     mirrorSub: 'sse'
     mirrorPort: 80
     label: 'typinks-sse'
-    streamTimeout: 60000
     isEnabled: true

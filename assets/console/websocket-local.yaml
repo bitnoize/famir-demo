@@ -1,0 +1,25 @@
+campaign:
+  mirrorDomain: 'websocket.fake'
+  description: |
+    Mirror for "websocket.org" site.
+
+proxies:
+  - proxyId: 'default'
+    url: 'http://localhost:8080'
+    isEnabled: true
+
+  - proxyId: 'docker-default'
+    url: 'http://tunnel:8080'
+
+targets:
+  - targetId: 'echo'
+    accessLevel: 'transparent'
+    donorSecure: true
+    donorSub: 'echo'
+    donorDomain: 'websocket.org'
+    donorPort: 443
+    mirrorSecure: false
+    mirrorSub: 'echo'
+    mirrorPort: 80
+    label: 'websocket-echo'
+    isEnabled: true
